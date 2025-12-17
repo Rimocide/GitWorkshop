@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maria's Git Journey</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        header {
+            background-color: #e6e6e6;
+            color: #000;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            text-align: center;
+            border-bottom: 4px solid #F05033; /* Git's color */
+        }
+
+        h1 {
+            color: #F05033;
+            margin-top: 0;
+        }
+
+        .score-container {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #fff;
+            border-radius: 5px;
+            display: inline-block;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .git-step {
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            background-color: #fafafa;
+        }
+
+        .git-step h2 {
+            color: #2c3e50;
+            border-bottom: 2px solid #F05033;
+            padding-bottom: 5px;
+            margin-top: 0;
+        }
+
+        input[type="text"] {
+            width: calc(80% - 20px);
+            padding: 10px;
+            margin-right: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 1em;
+        }
+
+        button {
+            padding: 10px 15px;
+            background-color: #F05033;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #d13d2a;
+        }
+
+        .feedback {
+            margin-top: 10px;
+            font-weight: bold;
+            padding: 5px;
+            border-radius: 4px;
+            min-height: 1.2em;
+        }
+
+        .correct {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .incorrect {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background-image: linear-gradient(to right, rgba(0, 0, 0, 0), rgba(240, 80, 51, 0.75), rgba(0, 0, 0, 0));
+            margin: 40px 0;
+        }
+
+        .final-message {
+            text-align: center;
+            font-size: 1.5em;
+            color: #F05033;
+            font-weight: bold;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Maria's First Git Project Workshop</h1>
+        <p>Your Mission: Help Maria manage her project file revisions!</p>
+        <!-- Updated score for 22 questions * 2 points each = 44 -->
+        <div class="score-container">
+            Total Score: <span id="currentScore">0</span> / 44
+        </div>
+    </header>
+
+    <main id="scenario-container">
+        <!-- 1. Setup & Clone -->
+        <section class="git-step" id="q1">
+            <h2>Part 1: Setting up the Environment</h2>
+            <p>Maria is starting fresh. First, she needs to identify herself to Git. Her name is "Maria Rodriguez" and her email is "maria.r@example.com".</p>
+            <p><strong>Prompt 1 (Setup):</strong> What is the command Maria needs to run to set her global <strong>username</strong>?</p>
+            <input type="text" id="ans1" placeholder="e.g., git config --global user.name 'Your Name'">
+            <button onclick="checkAnswer('q1', 'ans1', 2)">Check</button>
+            <p class="feedback" id="feedback1"></p>
+        </section>
+
+        <hr>
+
+        <section class="git-step" id="q2">
+            <p><strong>Prompt 2 (Setup):</strong> Maria also needs to set her global <strong>email</strong>. What is the command?</p>
+            <input type="text" id="ans2" placeholder="e.g., git config --global user.email ...">
+            <button onclick="checkAnswer('q2', 'ans2', 2)">Check</button>
+            <p class="feedback" id="feedback2"></p>
+        </section>
+
+        <hr>
+
+        <section class="git-step" id="q3">
+            <p><strong>Prompt 3 (Clone):</strong> The project is hosted on a remote server. How will Maria <strong>clone</strong> the repository from `https://github.com/project/data.git` to her local machine?</p>
+            <input type="text" id="ans3" placeholder="e.g., git clone ...">
+            <button onclick="checkAnswer('q3', 'ans3', 2)">Check</button>
+            <p class="feedback" id="feedback3"></p>
+        </section>
+
+        <hr>
+
+        <!-- 2. Staging and Committing -->
+        <section class="git-step" id="q4">
+            <h2>Part 2: Making the First Commit</h2>
+            <p>Maria has created a new file, `info.txt`, and made some initial changes. She wants to check her current file state.</p>
+            <p><strong>Prompt 4 (Status):</strong> What command provides the current <strong>status</strong> of her working directory (modified, staged, untracked files)?</p>
+            <input type="text" id="ans4" placeholder="e.g., git ...">
+            <button onclick="checkAnswer('q4', 'ans4', 2)">Check</button>
+            <p class="feedback" id="feedback4"></p>
+        </section>
+
+        <hr>
+
+        <section class="git-step" id="q5">
+            <p><strong>Prompt 5 (Diff):</strong> Maria wants to see exactly <strong>what changes</strong> she has made to `info.txt` since the last commit.</p>
+            <p>What command shows the difference between the <strong>working directory</strong> and the staging area/last commit?</p>
+            <input type="text" id="ans5" placeholder="e.g., git diff ...">
+            <button onclick="checkAnswer('q5', 'ans5', 2)">Check</button>
+            <p class="feedback" id="feedback5"></p>
+        </section>
+
+        <hr>
+
+        <section class="git-step" id="q6">
+            <p><strong>Prompt 6 (Add to Staging):</strong> Maria is happy with `info.txt`. What command should she use to add `info.txt` to the <strong>staging area</strong>?</p>
+            <input type="text" id="ans6" placeholder="e.g., git add ...">
+            <button onclick="checkAnswer('q6', 'ans6', 2)">Check</button>
+            <p class="feedback" id="feedback6"></p>
+        </section>
+
+        <hr>
+
+        <section class="git-step" id="q7">
+            <p><strong>Prompt 7 (Commit):</strong> Now, Maria needs to <strong>commit</strong> the staged file with the message "Added initial content for info file".</p>
+            <input type="text" id="ans7" placeholder="e.g., git commit -m 'message'">
+            <button onclick="checkAnswer('q7', 'ans7', 2)">Check</button>
+            <p class="feedback" id="feedback7"></p>
+        </section>
+
+        <hr>
+
+        <!-- 3. History and Undoing -->
+        <section class="git-step" id="q8">
+            <h2>Part 3: Checking History and Undoing Mistakes</h2>
+            <p>Maria wants to see the project's commit history, from most recent to oldest.</p>
+            <p><strong>Prompt 8 (Check Log):</strong> Which command shows the <strong>commit log</strong>?</p>
+            <input type="text" id="ans8" placeholder="e.g., git ...">
+            <button onclick="checkAnswer('q8', 'ans8', 2)">Check</button>
+            <p class="feedback" id="feedback8"></p>
+        </section>
+
+        <hr>
+
+        <section class="git-step" id="q9">
+            <p><strong>Prompt 9 (Check Details):</strong> Maria wants to see the full file differences introduced by the <em>latest</em> commit.</p>
+            <p>Which command will show the detailed changes of the <strong>most recent commit</strong>?</p>
+            <input type="text" id="ans9" placeholder="e.g., git ...">
+            <button onclick="checkAnswer('q9', 'ans9', 2)">Check</button>
+            <p class="feedback" id="feedback9"></p>
+        </section>
+
+        <hr>
+
+        <section class="git-step" id="q10">
+            <p>Maria made changes to a file called `buggy.js` and staged it, but now realizes the changes were wrong and she doesn't want them committed.</p>
+            <p><strong>Prompt 10 (Unstage):</strong> How does Maria <strong>unstage</strong> `buggy.js` (remove it from the staging area)?</p>
+            <input type="text" id="ans10" placeholder="e.g., git reset ...">
+            <button onclick="checkAnswer('q10', 'ans10', 2)">Check</button>
+            <p class="feedback" id="feedback10"></p>
+        </section>
+
+        <hr>
+
+        <section class="git-step" id="q11">
+            <p>Maria also decides she needs to completely <strong>discard</strong> the local changes she made to `buggy.js` in her working directory (reverting it to the last committed state).</p>
+            <p><strong>Prompt 11 (Discard Changes):</strong> What command reverts the file back to the state of the last commit?</p>
+            <input type="text" id="ans11" placeholder="e.g., git checkout ...">
+            <button onclick="checkAnswer('q11', 'ans11', 2)">Check</button>
+            <p class="feedback" id="feedback11"></p>
+        </section>
+
+        <hr>
+
+        <!-- 4. Branching and Merging -->
+        <section class="git-step" id="q12">
+            <h2>Part 4: Branching and Merging</h2>
+            <p>Maria needs to work on a new design without affecting the main code. She is currently on `master`.</p>
+            <p><strong>Prompt 12 (List Branches):</strong> What command will show Maria the local <strong>branches</strong> she currently has?</p>
+            <input type="text" id="ans12" placeholder="e.g., git ...">
+            <button onclick="checkAnswer('q12', 'ans12', 2)">Check</button>
+            <p class="feedback" id="feedback12"></p>
+        </section>
+
+        <hr>
+
+        <section class="git-step" id="q13">
+            <p><strong>Prompt 13 (Create & Switch Branch):</strong> Maria wants to <strong>create and immediately switch</strong> to a new branch called `new-design`. What is the single command?</p>
+            <input type="text" id="ans13" placeholder="e.g., git checkout -b ...">
+            <button onclick="checkAnswer('q13', 'ans13', 2)">Check</button>
+            <p class="feedback" id="feedback13"></p>
+        </section>
+
+        <hr>
+
+        <section class="git-step" id="q14">
+            <p>Maria is done with `new-design` and committed her changes. She wants to bring them into `master`.</p>
+            <p><strong>Prompt 14 (Merge Preparation):</strong> Maria needs to switch back to `master` first. What command <strong>switches</strong> her to the `master` branch?</p>
+            <input type="text" id="ans14" placeholder="e.g., git checkout ...">
+            <button onclick="checkAnswer('q14', 'ans14', 2)">Check</button>
+            <p class="feedback" id="feedback14"></p>
+        </section>
+
+        <hr>
+
+        <section class="git-step" id="q15">
+            <p><strong>Prompt 15 (Merge):</strong> Now on `master`, what command does Maria use to <strong>merge</strong> the changes from `new-design` into her current branch?</p>
+            <input type="text" id="ans15" placeholder="e.g., git merge ...">
+            <button onclick="checkAnswer('q15', 'ans15', 2)">Check</button>
+            <p class="feedback" id="feedback15"></p>
+        </section>
+
+        <hr>
+
+        <!-- 5. Conflict Resolution -->
+        <section class="git-step" id="q16">
+            <h2>Part 5: Fixing a Merge Conflict</h2>
+            <p>Maria attempts another merge and gets a CONFLICT in `data.json`. After manually editing `data.json` to resolve the lines, she is ready to finalize the merge.</p>
+            <p><strong>Prompt 16 (Stage After Conflict):</strong> What command should Maria use to tell Git that `data.json` has been <strong>resolved</strong> and is ready to be committed?</p>
+            <input type="text" id="ans16" placeholder="e.g., git add ...">
+            <button onclick="checkAnswer('q16', 'ans16', 2)">Check</button>
+            <p class="feedback" id="feedback16"></p>
+        </section>
+
+        <hr>
+
+        <section class="git-step" id="q17">
+            <p><strong>Prompt 17 (Commit After Conflict):</strong> After staging the conflict fix, Maria needs to <strong>commit</strong> to complete the merge.</p>
+            <input type="text" id="ans17" placeholder="e.g., git commit ...">
+            <button onclick="checkAnswer('q17', 'ans17', 2)">Check</button>
+            <p class="feedback" id="feedback17"></p>
+        </section>
+
+        <hr>
+
+        <!-- 6. Remote Collaboration -->
+        <section class="git-step" id="q18">
+            <h2>Part 6: Collaborating with Others</h2>
+            <p>Maria has finished her local work on the `master` branch. She needs to share it with her team on the remote repository.</p>
+            <p><strong>Prompt 18 (Push):</strong> What command does Maria use to <strong>push</strong> her local `master` branch commits to the remote repository `origin`?</p>
+            <input type="text" id="ans18" placeholder="e.g., git push ...">
+            <button onclick="checkAnswer('q18', 'ans18', 2)">Check</button>
+            <p class="feedback" id="feedback18"></p>
+        </section>
+
+        <hr>
+
+        <section class="git-step" id="q19">
+            <p>Maria's teammate has pushed changes to the remote. Maria needs to download those updates and incorporate them into her current local branch.</p>
+            <p><strong>Prompt 19 (Pull):</strong> What command does Maria use to <strong>fetch</strong> the changes from the remote and <strong>merge</strong> them locally?</p>
+            <input type="text" id="ans19" placeholder="e.g., git pull ...">
+            <button onclick="checkAnswer('q19', 'ans19', 2)">Check</button>
+            <p class="feedback" id="feedback19"></p>
+        </section>
+
+        <hr>
+        
+        <!-- 7. Advanced History Management -->
+        <section class="git-step" id="q20">
+            <h2>Part 7: Advanced History Management</h2>
+            <p>Maria needs to undo a commit with hash `a1b2c3d` without rewriting shared history (i.e., using a new compensating commit).</p>
+            <p><strong>Prompt 20 (Revert):</strong> What command does Maria use to safely <strong>revert</strong> this commit?</p>
+            <input type="text" id="ans20" placeholder="e.g., git revert <hash>">
+            <button onclick="checkAnswer('q20', 'ans20', 2)">Check</button>
+            <p class="feedback" id="feedback20"></p>
+        </section>
+
+        <hr>
+
+        <section class="git-step" id="q21">
+            <p>Maria is working on a private branch and wants to rewrite the last 3 commits to reorganize or squash them.</p>
+            <p><strong>Prompt 21 (Interactive Rebase):</strong> What command does Maria use to start an <strong>interactive rebase</strong> for the last 3 commits?</p>
+            <input type="text" id="ans21" placeholder="e.g., git rebase -i HEAD~N">
+            <button onclick="checkAnswer('q21', 'ans21', 2)">Check</button>
+            <p class="feedback" id="feedback21"></p>
+        </section>
+        
+        <hr>
+
+        <section class="git-step" id="q22">
+            <p>Maria has a specific, isolated commit with hash `e4f5g6h` on another branch that she wants to apply directly to her current branch.</p>
+            <p><strong>Prompt 22 (Cherry-Pick):</strong> What command does Maria use to <strong>cherry-pick</strong> this specific commit?</p>
+            <input type="text" id="ans22" placeholder="e.g., git cherry-pick <hash>">
+            <button onclick="checkAnswer('q22', 'ans22', 2)">Check</button>
+            <p class="feedback" id="feedback22"></p>
+        </section>
+        
+        <p class="final-message">🎉 <strong>Scenario Complete!</strong> Maria is now a Git master!</p>
+    </main>
+
+    <script>
+        let score = 0;
+        const totalPossibleScore = 44; // 22 questions * 2 points each
+        const questionsAttempted = new Set(); // To ensure marks are only awarded once
+
+        // Map of question ID to the expected command string
+        const expectedAnswers = {
+            q1: 'git config --global user.name Maria Rodriguez',
+            q2: 'git config --global user.email maria.r@example.com',
+            q3: 'git clone https://github.com/project/data.git',
+            q4: 'git status',
+            q5: 'git diff',
+            q6: 'git add info.txt',
+            q7: 'git commit -m Added initial content for info file',
+            q8: 'git log',
+            q9: 'git show',
+            q10: 'git reset HEAD buggy.js',
+            q11: 'git checkout buggy.js',
+            q12: 'git branch',
+            q13: 'git checkout -b new-design',
+            q14: 'git checkout master',
+            q15: 'git merge new-design',
+            q16: 'git add data.json',
+            q17: 'git commit -m Fixed conflict in data.json',
+            q18: 'git push origin master',
+            q19: 'git pull origin master',
+            q20: 'git revert a1b2c3d',
+            q21: 'git rebase --interactive HEAD~3', // Also accept -i
+            q22: 'git cherry-pick e4f5g6h'
+        };
+
+        function checkAnswer(qId, ansId, points) {
+            const expectedCommand = expectedAnswers[qId];
+            const inputElement = document.getElementById(ansId);
+            const feedbackElement = document.getElementById('feedback' + qId.slice(1)); 
+            const currentScoreElement = document.getElementById('currentScore');
+            
+            // Normalize user input and expected answer for basic comparison
+            // Converts to lowercase and removes all quotes (single or double)
+            // Also standardizes the rebase flag (-i vs --interactive)
+            const userAnswer = inputElement.value.trim().toLowerCase().replace(/"/g, '').replace(/'/g, '').replace('-i', '--interactive');
+            let expected = expectedCommand.toLowerCase().replace(/"/g, '').replace(/'/g, '');
+            
+            // If the user used -i for q21, make sure 'expected' also uses --interactive for comparison
+            if (qId === 'q21') {
+                expected = expected.replace('-i', '--interactive');
+            }
+
+
+            // Strict comparison first
+            let isCorrect = userAnswer === expected;
+            
+            // Special handling for commit messages to be slightly more lenient on quotes/dashes/exact phrasing
+            if (!isCorrect && (qId === 'q7' || qId === 'q17')) {
+                // Check if the command name and key arguments are present
+                const commandPart = userAnswer.split(' ')[0] + ' ' + userAnswer.split(' ')[1]; 
+                const expectedCommandPart = expected.split(' ')[0] + ' ' + expected.split(' ')[1]; 
+                
+                if (commandPart === expectedCommandPart) {
+                    // Check if the message is plausible
+                    isCorrect = userAnswer.includes('added initial content') || userAnswer.includes('fixed conflict');
+                }
+            }
+
+
+            if (isCorrect) {
+                if (!questionsAttempted.has(qId)) {
+                    score += points;
+                    questionsAttempted.add(qId);
+                    feedbackElement.textContent = `✅ Correct! (${points} points awarded)`;
+                    feedbackElement.className = 'feedback correct';
+                    
+                    // Disable the input and button after a correct answer
+                    inputElement.disabled = true;
+                    const buttonElement = inputElement.nextElementSibling;
+                    if (buttonElement && buttonElement.tagName === 'BUTTON') {
+                        buttonElement.disabled = true;
+                    }
+                } else {
+                    feedbackElement.textContent = `✅ Correct! (Already scored)`;
+                    feedbackElement.className = 'feedback correct';
+                }
+            } else {
+                feedbackElement.textContent = `❌ Incorrect. Try again! (Hint: Check your syntax, arguments, and command name.)`;
+                feedbackElement.className = 'feedback incorrect';
+            }
+
+            currentScoreElement.textContent = score;
+        }
+
+        // Initialize score display
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('currentScore').textContent = score;
+        });
+
+    </script>
+</body>
+</html>
